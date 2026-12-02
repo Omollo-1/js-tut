@@ -1,20 +1,40 @@
-// npm -global command, comes with node
-//npm --version
+const {readFile} = require('fs');
+const {patient} = require('./patients.js')
+const getText = (path) => {
+    return new Promise((resolve, reject) => {
+       readFile(path, 'utf8', (err, data) => {
+         if(err){
+           console.log(err);
+           reject(err);
+        
+         } else {
+            resolve(data);
+         }
+    });
+})
+}
 
-//local dependency - use it only in this particular project
-//npm i <packageName>
 
-//global dependency - use it in any project
-//npm install -g <packageName>
-//sudo install -g <packageName> (mac)
+//getText('./content/first.txt')
+//.then(result => console.log(result))
+//.catch(err => console.log(err));
 
-//package.json - manifest file (stores important info about project/package)
-//manual approach (create package.json in the root, create properties etc)
-//npm init (step by step, press enter to skip)
-//npm init -y (everything default)
 
-const _ = require('lodash')
+const start = async () => {
+    try {
+        const first = await getText('./content/first.txt');
+        const second = await getText('./content/second.txt');
+        console.log(first);
+        console.log(second);
+    } catch (err) {
+        console.log(err);
+    }
+};
 
-const items = [1, [2, [3, [4]]]]
-const newItems = _.flattenDeep(items)
-console.log(newItems)
+start();
+
+//const arr = [12,7,9,21];
+//const total = arr.reduce((acc, n) => acc + n, 0);
+//const av = total/arr.length
+//console.log(av);
+
